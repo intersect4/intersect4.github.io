@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red multiprotocolo con BGP, OSPF, EIGRP y RIP | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Caso de estudio: red multiprotocolo con núcleo BGP simulada en Packet Tracer y GNS3.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="proyectos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        <p class="migas small mb-2"><a href="proyectos.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a proyectos</a></p>
+        <h1>Red multiprotocolo con BGP, OSPF, EIGRP y RIP</h1>
+        <p class="lead mb-0">Caso de estudio · Redes</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 class="h3">Contexto</h2>
+            <p>Es el proyecto final del curso de Redes de Datos de Ingeniería en Telecomunicaciones. La meta es
+            simular una red de tamaño real con varios protocolos de enrutamiento trabajando a la vez.</p>
+            <h2 class="h3 mt-4">Problema</h2>
+            <p>Hay que unir tres redes internas independientes, cada una con su propio protocolo, a través de un núcleo
+            <a class="termino" href="glosario.html#bgp">BGP</a>. Además, un servidor web en una red debe ser accesible desde otra, y la red
+            <a class="termino" href="glosario.html#ospf">OSPF</a> debe seguir funcionando aunque fallen uno o dos routers.</p>
+            <h2 class="h3 mt-4">Solución</h2>
+            <p>Planteé la red en dos versiones, una completa y una reducida:</p>
+            <ol>
+              <li>Diseñé un núcleo BGP con al menos cinco routers.</li>
+              <li>Conecté tres redes internas de diez routers cada una: <a class="termino" href="glosario.html#eigrp">EIGRP</a>, OSPF y <a class="termino" href="glosario.html#rip">RIP</a>.</li>
+              <li>Agregué 20 dispositivos finales por red (computadores, tabletas o celulares).</li>
+              <li>Ubiqué un servidor web dentro de la red EIGRP.</li>
+              <li>Construí la versión completa en Packet Tracer y una versión reducida en <a class="termino" href="glosario.html#gns3">GNS3</a>, limitada por la memoria del equipo.</li>
+            </ol>
+            <h2 class="h3 mt-4">Resultados</h2>
+            <ul>
+              <li>Acceso al servidor web desde un equipo de la red OSPF, comprobado con un navegador.</li>
+              <li>Redundancia en OSPF: la red sigue respondiendo al desconectar routers.</li>
+              <li>Una versión en GNS3 que muestra el uso de cada protocolo con pocos routers.</li>
+            </ul>
+          </div>
+          <aside class="col-lg-5">
+            <h2 class="h3">Arquitectura</h2>
+            <figure>
+              <img class="img-fluid" src="assets/img/proyecto-redes.svg" alt="Núcleo BGP que interconecta las redes internas EIGRP, OSPF y RIP" width="640" height="360">
+              <figcaption>Núcleo BGP que interconecta las redes internas EIGRP, OSPF y RIP.</figcaption>
+            </figure>
+            <h2 class="h3 mt-4">Stack</h2>
+            <div class="mb-3"><span class="etiqueta">GNS3</span><span class="etiqueta">Packet Tracer</span><span class="etiqueta">BGP</span><span class="etiqueta">OSPF</span><span class="etiqueta">EIGRP</span><span class="etiqueta">RIP</span><span class="etiqueta">Cisco IOS</span></div>
+            <a class="btn btn-mf" href="contacto.html">Hablemos de este proyecto</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="h3">Decisiones técnicas</h2>
+            <table class="tabla-mf">
+              <caption>Qué decidí y por qué</caption>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Motivo</th></tr></thead>
+              <tbody>
+                <tr><td>BGP en el núcleo</td><td>Es el protocolo pensado para unir sistemas autónomos distintos.</td></tr>
+                <tr><td>OSPF con enlaces redundantes</td><td>Recalcula rutas automáticamente cuando cae un enlace.</td></tr>
+                <tr><td>Dos simuladores</td><td>Packet Tracer soporta la red completa; GNS3 ejecuta imágenes reales de routers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="h3">Fragmento: configuración base de un router</h2>
+            <div class="bloque-codigo"><pre><code>router ospf 1
+ network 10.20.0.0 0.0.255.255 area 0
+!
+router bgp 65001
+ neighbor 172.16.0.2 remote-as 65000
+ redistribute ospf 1</code></pre></div>
+            <p class="small subtitulo">Configuración de ejemplo con direcciones ilustrativas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

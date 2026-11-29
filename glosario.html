@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glosario | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Glosario de términos técnicos de backend, redes y desarrollo web.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="glosario">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        
+        <h1>Glosario</h1>
+        <p class="lead mb-0">Los términos técnicos que aparecen en el sitio, explicados en pocas palabras.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <p class="destacado mt-0"><strong>Índice:</strong> <a href="#api">API</a> · <a href="#arquitectura-capas">Arquitectura por capas</a> · <a href="#backend">Backend</a> · <a href="#bff">BFF</a> · <a href="#bgp">BGP</a> · <a href="#bootstrap">Bootstrap</a> · <a href="#docker">Docker</a> · <a href="#eigrp">EIGRP</a> · <a href="#ffmpeg">ffmpeg</a> · <a href="#github-pages">GitHub Pages</a> · <a href="#gns3">GNS3</a> · <a href="#hexagonal">Arquitectura hexagonal</a> · <a href="#jpa">JPA</a> · <a href="#jwt">JWT</a> · <a href="#ospf">OSPF</a> · <a href="#responsive">Diseño responsive</a> · <a href="#rest">REST</a> · <a href="#rip">RIP</a> · <a href="#spring-boot">Spring Boot</a> · <a href="#svg">SVG</a> · <a href="#trigger">Trigger</a> · <a href="#wildfly">WildFly</a> · <a href="#wireframe">Wireframe</a></p>
+            <dl class="glosario">
+          <dt id="api">API</dt>
+          <dd>Conjunto de reglas que permite que dos programas se comuniquen. En este portafolio, casi siempre es un servicio que responde datos en JSON. <a href="https://developer.mozilla.org/es/docs/Glossary/API" target="_blank" rel="noopener">Más información en MDN <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="arquitectura-capas">Arquitectura por capas</dt>
+          <dd>Forma de organizar el código en controlador (recibe la petición), servicio (aplica las reglas) y repositorio (habla con la base de datos). <a href="https://martinfowler.com/bliki/PresentationDomainDataLayering.html" target="_blank" rel="noopener">Más información en Martin Fowler <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="backend">Backend</dt>
+          <dd>Parte de una aplicación que corre en el servidor: lógica de negocio, seguridad y acceso a datos. El usuario no la ve directamente. <a href="https://developer.mozilla.org/es/docs/Learn/Server-side/First_steps/Introduction" target="_blank" rel="noopener">Más información en MDN <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="bff">BFF (Backend for Frontend)</dt>
+          <dd>Servicio intermedio hecho a la medida de una interfaz. Recibe las peticiones del navegador y llama a los demás servicios. <a href="https://samnewman.io/patterns/architectural/bff/" target="_blank" rel="noopener">Más información en Sam Newman <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="bgp">BGP</dt>
+          <dd>Protocolo de enrutamiento que intercambia rutas entre redes de distintas organizaciones (sistemas autónomos). Es el que une internet. <a href="https://datatracker.ietf.org/doc/html/rfc4271" target="_blank" rel="noopener">Más información en RFC 4271 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="bootstrap">Bootstrap</dt>
+          <dd>Framework de CSS y JavaScript con una cuadrícula y componentes listos para crear sitios responsive. <a href="https://getbootstrap.com/" target="_blank" rel="noopener">Más información en getbootstrap.com <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="docker">Docker</dt>
+          <dd>Herramienta que empaqueta una aplicación con todo lo que necesita en un contenedor, para que funcione igual en cualquier equipo. <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Más información en Documentación de Docker <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="eigrp">EIGRP</dt>
+          <dd>Protocolo de enrutamiento interior creado por Cisco que combina rapidez de convergencia y bajo consumo de recursos. <a href="https://datatracker.ietf.org/doc/html/rfc7868" target="_blank" rel="noopener">Más información en RFC 7868 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="ffmpeg">ffmpeg</dt>
+          <dd>Programa de línea de comandos para convertir, cortar y unir audio y video. <a href="https://ffmpeg.org/" target="_blank" rel="noopener">Más información en ffmpeg.org <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="github-pages">GitHub Pages</dt>
+          <dd>Servicio gratuito de GitHub que publica un sitio estático directamente desde un repositorio. <a href="https://pages.github.com/" target="_blank" rel="noopener">Más información en pages.github.com <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="gns3">GNS3</dt>
+          <dd>Simulador de redes que ejecuta imágenes reales de routers y switches en el computador. <a href="https://www.gns3.com/" target="_blank" rel="noopener">Más información en gns3.com <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="hexagonal">Arquitectura hexagonal</dt>
+          <dd>Patrón que aísla la lógica de negocio detrás de «puertos». Las tecnologías externas se conectan con «adaptadores» que se pueden cambiar. <a href="https://alistair.cockburn.us/hexagonal-architecture/" target="_blank" rel="noopener">Más información en Alistair Cockburn <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="jpa">JPA</dt>
+          <dd>Especificación de Java para guardar y consultar objetos en una base de datos relacional sin escribir todo el SQL a mano. <a href="https://spring.io/projects/spring-data-jpa" target="_blank" rel="noopener">Más información en Spring Data JPA <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="jwt">JWT (JSON Web Token)</dt>
+          <dd>Token firmado que demuestra quién es el usuario. Tiene tres partes: encabezado, carga útil y firma. <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank" rel="noopener">Más información en RFC 7519 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="ospf">OSPF</dt>
+          <dd>Protocolo de enrutamiento de estado de enlace. Calcula la ruta más corta y se adapta rápido cuando cae un enlace. <a href="https://datatracker.ietf.org/doc/html/rfc2328" target="_blank" rel="noopener">Más información en RFC 2328 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="responsive">Diseño responsive</dt>
+          <dd>Técnica para que una página se adapte al tamaño de la pantalla, del computador al celular. <a href="https://developer.mozilla.org/es/docs/Learn/CSS/CSS_layout/Responsive_Design" target="_blank" rel="noopener">Más información en MDN <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="rest">REST</dt>
+          <dd>Estilo para diseñar APIs web con recursos identificados por URL y operaciones HTTP como GET, POST, PUT y DELETE. <a href="https://developer.mozilla.org/es/docs/Glossary/REST" target="_blank" rel="noopener">Más información en MDN <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="rip">RIP</dt>
+          <dd>Protocolo de enrutamiento sencillo que elige rutas según el número de saltos. Su límite es de 15 saltos. <a href="https://datatracker.ietf.org/doc/html/rfc2453" target="_blank" rel="noopener">Más información en RFC 2453 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="spring-boot">Spring Boot</dt>
+          <dd>Framework de Java que facilita crear servicios web listos para producción con poca configuración. <a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener">Más información en spring.io <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="svg">SVG</dt>
+          <dd>Formato de imagen vectorial basado en texto. Se ve nítido en cualquier tamaño y se puede animar con CSS o JavaScript. <a href="https://developer.mozilla.org/es/docs/Web/SVG" target="_blank" rel="noopener">Más información en MDN <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="trigger">Trigger</dt>
+          <dd>Bloque de código que la base de datos ejecuta sola cuando se inserta, actualiza o elimina un registro. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-triggers.html" target="_blank" rel="noopener">Más información en Documentación de Oracle <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="wildfly">WildFly</dt>
+          <dd>Servidor de aplicaciones Java de código abierto donde se despliegan servicios empaquetados como WAR. <a href="https://www.wildfly.org/" target="_blank" rel="noopener">Más información en wildfly.org <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+          <dt id="wireframe">Wireframe</dt>
+          <dd>Boceto de baja fidelidad que muestra la estructura de una página sin el diseño gráfico final. <a href="https://www.figma.com/resource-library/what-is-wireframing/" target="_blank" rel="noopener">Más información en Figma <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></dd>
+            </dl>
+          </div>
+          <aside class="col-lg-4">
+            <img class="img-fluid mb-4" src="assets/img/hero-backend.svg" alt="Ilustración de una API REST conectada a una base de datos" width="560" height="400" loading="lazy">
+            <h2 class="h4">Cómo usar el glosario</h2>
+            <ol>
+              <li>En cualquier página, haz clic en una palabra con subrayado punteado.</li>
+              <li>Lee la definición corta.</li>
+              <li>Si quieres profundizar, abre el enlace a la fuente oficial.</li>
+            </ol>
+            <table class="tabla-mf">
+              <caption>Términos por área</caption>
+              <thead><tr><th scope="col">Área</th><th scope="col">Términos</th></tr></thead>
+              <tbody>
+                <tr><td>Backend</td><td>API, REST, Spring Boot, JPA, BFF</td></tr>
+                <tr><td>Seguridad</td><td>JWT, arquitectura hexagonal</td></tr>
+                <tr><td>Redes</td><td>BGP, OSPF, EIGRP, RIP, GNS3</td></tr>
+                <tr><td>Web</td><td>Bootstrap, responsive, SVG, wireframe</td></tr>
+              </tbody>
+            </table>
+            <ul>
+              <li>Los enlaces externos se abren en una pestaña nueva.</li>
+              <li>Las fuentes son documentación oficial o estándares (RFC).</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

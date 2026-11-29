@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animaciones de marca para un aniversario de 110 años | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Caso de estudio: animaciones de marca por código para el aniversario 110 de una agencia marítima.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="proyectos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        <p class="migas small mb-2"><a href="proyectos.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a proyectos</a></p>
+        <h1>Animaciones de marca para un aniversario de 110 años</h1>
+        <p class="lead mb-0">Caso de estudio · Diseño</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 class="h3">Contexto</h2>
+            <p>En 2026 Gerleinco cumple 110 años (1916–2026). Para celebrarlo se necesitaban piezas animadas para
+            redes sociales y para el afiche del aniversario.</p>
+            <h2 class="h3 mt-4">Problema</h2>
+            <p>Había que producir varias animaciones con la identidad de la marca en formatos distintos, y poder
+            ajustarlas rápido sin rehacerlas a mano.</p>
+            <h2 class="h3 mt-4">Solución</h2>
+            <p>En lugar de animar a mano, generé cada fotograma con código en Python y los uní con <a class="termino" href="glosario.html#ffmpeg">ffmpeg</a>:</p>
+            <ol>
+              <li>Animé el logotipo y lo exporté como GIF.</li>
+              <li>Generé con Pillow y NumPy los efectos de agua, el barrido de luz en diagonal y los destellos.</li>
+              <li>Uní los fotogramas en un reel vertical de 30 segundos en formato 9:16.</li>
+              <li>Ajusté colores y tiempos cambiando parámetros del script, sin volver a dibujar nada.</li>
+            </ol>
+            <h2 class="h3 mt-4">Resultados</h2>
+            <ul>
+              <li>Un GIF animado del logotipo.</li>
+              <li>Un reel vertical de 30 segundos para Instagram.</li>
+              <li>Piezas animadas para el afiche del aniversario.</li>
+            </ul>
+          </div>
+          <aside class="col-lg-5">
+            <h2 class="h3">Arquitectura</h2>
+            <figure>
+              <img class="img-fluid" src="assets/img/proyecto-motion.svg" alt="Fotogramas de la animación vertical del aniversario 110 (1916–2026)" width="640" height="360">
+              <figcaption>Fotogramas de la animación vertical del aniversario 110 (1916–2026).</figcaption>
+            </figure>
+            <h2 class="h3 mt-4">Stack</h2>
+            <div class="mb-3"><span class="etiqueta">Python</span><span class="etiqueta">Pillow</span><span class="etiqueta">NumPy</span><span class="etiqueta">ffmpeg</span></div>
+            <a class="btn btn-mf" href="contacto.html">Hablemos de este proyecto</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="h3">Decisiones técnicas</h2>
+            <table class="tabla-mf">
+              <caption>Qué decidí y por qué</caption>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Motivo</th></tr></thead>
+              <tbody>
+                <tr><td>Animación por código</td><td>Cada cambio se aplica a todos los fotogramas en segundos.</td></tr>
+                <tr><td>Formato 9:16</td><td>Es la proporción vertical de los reels.</td></tr>
+                <tr><td>ffmpeg</td><td>Convierte la secuencia de imágenes en un video comprimido compatible.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="h3">Fragmento: de fotogramas a video</h2>
+            <div class="bloque-codigo"><pre><code>ffmpeg -framerate 30 -i fotogramas/%04d.png \
+  -vf scale=1080:1920 -c:v libx264 -pix_fmt yuv420p reel-110.mp4</code></pre></div>
+            <p class="small subtitulo">Comando que convierte 900 fotogramas (30 s × 30 fps) en un video vertical.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

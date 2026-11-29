@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyectos | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Proyectos de backend, seguridad, redes y diseño de Miguel Freja.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="proyectos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        
+        <h1>Proyectos</h1>
+        <p class="lead mb-0">Casos reales de backend, redes y diseño. Filtra por categoría y abre cada uno para ver el detalle.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-4" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="btn btn-outline-dark btn-sm active" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" data-filtro="backend" aria-pressed="false">Backend</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" data-filtro="seguridad" aria-pressed="false">Seguridad</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" data-filtro="redes" aria-pressed="false">Redes</button>
+          <button type="button" class="btn btn-outline-dark btn-sm" data-filtro="diseno" aria-pressed="false">Diseño</button>
+          <span class="ms-auto subtitulo small" id="contador-proyectos" aria-live="polite">4 proyectos</span>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4" data-categoria="backend">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-backend.svg" alt="Diagrama de capas: controlador, servicio, repositorio y base de datos Oracle" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-backend.html">Backend multimódulo para una agencia marítima</a></h3>
+                <p class="subtitulo small">API en Spring Boot por capas, con Oracle, auditoría y módulos independientes.</p>
+                <div><span class="etiqueta">Java</span><span class="etiqueta">Spring Boot</span><span class="etiqueta">Oracle</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-categoria="backend seguridad">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-auth.svg" alt="Flujo de autenticación entre Angular, un BFF y el servicio auth con JWT" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-auth.html">Microservicio de autenticación con JWT</a></h3>
+                <p class="subtitulo small">Migración de Keycloak a JWT propio con arquitectura hexagonal, desplegado en WildFly.</p>
+                <div><span class="etiqueta">JWT</span><span class="etiqueta">WildFly</span><span class="etiqueta">Hexagonal</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-categoria="redes">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-redes.svg" alt="Topología con un núcleo BGP conectado a tres redes internas" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-redes.html">Red multiprotocolo con BGP, OSPF, EIGRP y RIP</a></h3>
+                <p class="subtitulo small">Laboratorio de enrutamiento en Packet Tracer y GNS3 para el curso de Redes de Datos.</p>
+                <div><span class="etiqueta">GNS3</span><span class="etiqueta">BGP</span><span class="etiqueta">OSPF</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4" data-categoria="diseno">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-motion.svg" alt="Tres fotogramas de una animación vertical con el número 110" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-motion.html">Animaciones de marca para un aniversario de 110 años</a></h3>
+                <p class="subtitulo small">GIF del logotipo y reel vertical de 30 segundos generados con Python y ffmpeg.</p>
+                <div><span class="etiqueta">Python</span><span class="etiqueta">Pillow</span><span class="etiqueta">ffmpeg</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2>Resumen de proyectos</h2>
+            <table class="tabla-mf">
+              <caption>Proyectos, área y tecnologías principales</caption>
+              <thead><tr><th scope="col">Proyecto</th><th scope="col">Área</th><th scope="col">Tecnologías</th></tr></thead>
+              <tbody>
+                <tr><td><a href="proyecto-backend.html">Backend multimódulo</a></td><td>Backend</td><td>Java, Spring Boot, Oracle</td></tr>
+                <tr><td><a href="proyecto-auth.html">Autenticación con JWT</a></td><td>Seguridad</td><td>nimbus-jose-jwt, BCrypt, WildFly</td></tr>
+                <tr><td><a href="proyecto-redes.html">Red multiprotocolo</a></td><td>Redes</td><td>GNS3, Packet Tracer</td></tr>
+                <tr><td><a href="proyecto-motion.html">Animaciones de aniversario</a></td><td>Diseño</td><td>Python, Pillow, ffmpeg</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-5">
+            <h2>Cómo leer cada caso</h2>
+            <ol>
+              <li><strong>Contexto:</strong> dónde y para quién se hizo.</li>
+              <li><strong>Problema:</strong> qué había que resolver.</li>
+              <li><strong>Solución:</strong> los pasos técnicos que seguí.</li>
+              <li><strong>Resultados:</strong> qué quedó funcionando.</li>
+            </ol>
+            <p>En cada caso también encontrarás:</p>
+            <ul>
+              <li>Un diagrama de la arquitectura.</li>
+              <li>Una tabla con las decisiones técnicas.</li>
+              <li>Un fragmento de código que puedes copiar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

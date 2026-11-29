@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Portafolio de Miguel Freja, desarrollador backend con Java, Spring Boot y Oracle.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="saludo mb-1">Hola, soy</p>
+            <h1>Miguel Freja</h1>
+            <p class="rol">Desarrollador backend · Java / Spring Boot</p>
+            <p class="lead">Construyo backends robustos y escalables con Java y Spring Boot. También diseño redes de datos y,
+            cuando el proyecto lo pide, animo marcas con código.</p>
+            <div class="d-flex flex-wrap gap-2 my-4">
+              <a class="btn btn-mf" href="proyectos.html">Ver proyectos</a>
+              <a class="btn btn-mf-contorno" href="assets/docs/cv-miguel-freja.pdf" download>Descargar CV</a>
+            </div>
+            <div>
+              <span class="etiqueta">Java</span><span class="etiqueta">Spring Boot</span><span class="etiqueta">Oracle</span>
+              <span class="etiqueta">Angular</span><span class="etiqueta">Redes</span>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <img class="img-fluid rounded-3" src="assets/img/hero-backend.svg"
+                 alt="Ilustración de un cliente web que consulta una API REST conectada a una base de datos Oracle" width="560" height="400">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2>Lo que hago</h2>
+            <p>Trabajo en el equipo de software de una agencia marítima colombiana. Mi día a día está en el
+            <a class="termino" href="glosario.html#backend">backend</a>: diseño servicios, modelo datos y conecto todo con
+            una base de datos Oracle.</p>
+            <ul>
+              <li><strong>APIs <a class="termino" href="glosario.html#rest">REST</a></strong> con Spring Boot, organizadas por capas y módulos.</li>
+              <li><strong>Bases de datos Oracle</strong>: modelos, <a class="termino" href="glosario.html#trigger">triggers</a> y PL/SQL.</li>
+              <li><strong>Seguridad</strong>: autenticación con <a class="termino" href="glosario.html#jwt">JWT</a> y auditoría de cambios.</li>
+              <li><strong>Redes de datos</strong>: diseño y simulación de topologías con <a class="termino" href="glosario.html#gns3">GNS3</a>.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <h2>Cómo trabajo un proyecto</h2>
+            <ol>
+              <li><strong>Entiendo el problema.</strong> Hablo con quien usará el sistema y escribo los requisitos.</li>
+              <li><strong>Modelo los datos.</strong> Defino tablas, relaciones y reglas antes de escribir código.</li>
+              <li><strong>Construyo la API.</strong> Separo controlador, servicio y repositorio para que cada capa tenga una sola tarea.</li>
+              <li><strong>Pruebo y despliego.</strong> Verifico los casos límite y documento cómo poner el servicio en marcha.</li>
+            </ol>
+            <p class="cita mt-4">«Un buen backend no se nota: simplemente responde, siempre y a tiempo.»</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+          <h2 class="mb-0">Proyectos destacados</h2>
+          <a href="proyectos.html">Ver todos los proyectos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-backend.svg" alt="Diagrama de capas: controlador, servicio, repositorio y base de datos Oracle" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-backend.html">Backend multimódulo para una agencia marítima</a></h3>
+                <p class="subtitulo small">API en Spring Boot por capas, con Oracle, auditoría y módulos independientes.</p>
+                <div><span class="etiqueta">Java</span><span class="etiqueta">Spring Boot</span><span class="etiqueta">Oracle</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-auth.svg" alt="Flujo de autenticación entre Angular, un BFF y el servicio auth con JWT" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-auth.html">Microservicio de autenticación con JWT</a></h3>
+                <p class="subtitulo small">Migración de Keycloak a JWT propio con arquitectura hexagonal, desplegado en WildFly.</p>
+                <div><span class="etiqueta">JWT</span><span class="etiqueta">WildFly</span><span class="etiqueta">Hexagonal</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card tarjeta-proyecto position-relative">
+              <img src="assets/img/proyecto-redes.svg" alt="Topología con un núcleo BGP conectado a tres redes internas" loading="lazy">
+              <div class="card-body">
+                <h3><a class="stretched-link" href="proyecto-redes.html">Red multiprotocolo con BGP, OSPF, EIGRP y RIP</a></h3>
+                <p class="subtitulo small">Laboratorio de enrutamiento en Packet Tracer y GNS3 para el curso de Redes de Datos.</p>
+                <div><span class="etiqueta">GNS3</span><span class="etiqueta">BGP</span><span class="etiqueta">OSPF</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2>Mi stack principal</h2>
+            <table class="tabla-mf">
+              <caption>Tecnologías que uso con más frecuencia</caption>
+              <thead><tr><th scope="col">Tecnología</th><th scope="col">Para qué la uso</th></tr></thead>
+              <tbody>
+                <tr><td>Java + <a class="termino" href="glosario.html#spring-boot">Spring Boot</a></td><td>Servicios y APIs del backend</td></tr>
+                <tr><td>Oracle Database</td><td>Persistencia, triggers y PL/SQL</td></tr>
+                <tr><td>Angular</td><td>Interfaces web que consumen las APIs</td></tr>
+                <tr><td><a class="termino" href="glosario.html#docker">Docker</a></td><td>Entornos locales reproducibles</td></tr>
+                <tr><td><a class="termino" href="glosario.html#wildfly">WildFly</a></td><td>Servidor de aplicaciones en producción</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-6">
+            <h2>Así construí este sitio</h2>
+            <p>Este portafolio pasó de un <a class="termino" href="glosario.html#wireframe">wireframe</a> a código.
+            En el video explico cada paso, desde la maqueta hasta la publicación en GitHub Pages.</p>
+            <div class="marco-video" data-video>
+          <div class="video-pendiente">
+            <p class="mb-0"><i class="bi bi-camera-video fs-1 d-block mb-2" aria-hidden="true"></i>
+            Aquí se reproduce el video de demostración del proyecto.</p>
+          </div>
+        </div>
+            <p class="mt-3"><a class="btn btn-mf-contorno btn-mf-claro" href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Ver la demostración completa</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

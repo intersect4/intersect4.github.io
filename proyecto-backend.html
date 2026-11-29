@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend multimódulo para una agencia marítima | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Caso de estudio: backend multimódulo en Spring Boot y Oracle para una agencia marítima.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="proyectos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        <p class="migas small mb-2"><a href="proyectos.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a proyectos</a></p>
+        <h1>Backend multimódulo para una agencia marítima</h1>
+        <p class="lead mb-0">Caso de estudio · Backend</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 class="h3">Contexto</h2>
+            <p>Gerleinco es una agencia marítima colombiana. Su operación depende de registrar entidades, documentos
+            y trámites, y esa información vive en una base de datos Oracle. Trabajo en el <a class="termino" href="glosario.html#backend">backend</a>
+            que expone esa información a las aplicaciones internas.</p>
+            <h2 class="h3 mt-4">Problema</h2>
+            <p>El esquema de datos es grande (decenas de tablas relacionadas) y varias reglas de negocio
+            debían cumplirse siempre, sin importar desde qué aplicación se guardaran los datos.</p>
+            <h2 class="h3 mt-4">Solución</h2>
+            <p>Construí un proyecto Spring Boot dividido en módulos, con una <a class="termino" href="glosario.html#arquitectura-capas">arquitectura por capas</a> en cada uno:</p>
+            <ol>
+              <li>Documenté el esquema existente: convertí el DDL de Oracle a un diagrama con 67 tablas y 98 llaves foráneas.</li>
+              <li>Creé cada módulo con controlador, servicio y repositorio usando Spring Data <a class="termino" href="glosario.html#jpa">JPA</a>.</li>
+              <li>Usé <code>record</code> de Java para los DTO y excepciones propias para errores de negocio.</li>
+              <li>Automaticé en Oracle, con un <a class="termino" href="glosario.html#trigger">trigger</a>, el enlace de cada nueva entidad con los documentos activos.</li>
+              <li>Agregué auditoría automática (quién creó o modificó cada registro) con <code>AuditorAware</code>.</li>
+            </ol>
+            <h2 class="h3 mt-4">Resultados</h2>
+            <ul>
+              <li>Módulos independientes que se pueden mantener por separado.</li>
+              <li>Borrado lógico y físico controlado desde la capa de servicio.</li>
+              <li>Un error de formato de decimales en XML resuelto al fijar <code>Locale.US</code> de forma explícita.</li>
+            </ul>
+          </div>
+          <aside class="col-lg-5">
+            <h2 class="h3">Arquitectura</h2>
+            <figure>
+              <img class="img-fluid" src="assets/img/proyecto-backend.svg" alt="Capas del backend: controlador, servicio, repositorio y base de datos Oracle" width="640" height="360">
+              <figcaption>Capas del backend: controlador, servicio, repositorio y base de datos Oracle.</figcaption>
+            </figure>
+            <h2 class="h3 mt-4">Stack</h2>
+            <div class="mb-3"><span class="etiqueta">Java</span><span class="etiqueta">Spring Boot</span><span class="etiqueta">Spring Data JPA</span><span class="etiqueta">Oracle</span><span class="etiqueta">PL/SQL</span><span class="etiqueta">Lombok</span><span class="etiqueta">Maven</span></div>
+            <a class="btn btn-mf" href="contacto.html">Hablemos de este proyecto</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="h3">Decisiones técnicas</h2>
+            <table class="tabla-mf">
+              <caption>Qué decidí y por qué</caption>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Motivo</th></tr></thead>
+              <tbody>
+                <tr><td>Arquitectura por capas</td><td>Cada clase tiene una sola responsabilidad y es más fácil de probar.</td></tr>
+                <tr><td>DTO como <code>record</code></td><td>Son inmutables y requieren menos código que una clase tradicional.</td></tr>
+                <tr><td>Trigger en Oracle</td><td>La regla se cumple aunque otra aplicación escriba en la tabla.</td></tr>
+                <tr><td><code>Locale.US</code> explícito</td><td>El servidor tenía otra configuración regional y cambiaba el separador decimal.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="h3">Fragmento: DTO y formato seguro</h2>
+            <div class="bloque-codigo"><pre><code>// DTO inmutable para responder al cliente
+public record EntidadDto(Long id, String nombre, boolean activo) {}
+
+// Formato de decimales independiente del servidor
+String valor = String.format(Locale.US, &quot;%.2f&quot;, monto);</code></pre></div>
+            <p class="small subtitulo">Ejemplo simplificado. El código del proyecto es privado de la empresa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

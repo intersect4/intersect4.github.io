@@ -1,0 +1,183 @@
+/* =====================================================================
+   Portafolio Miguel Freja — hoja de estilos propia
+   Paleta y tipografía definidas en la Actividad 2 (wireframes)
+   ===================================================================== */
+:root {
+  --mf-primario: #0F172A;     /* Azul noche */
+  --mf-acento: #14B8A6;       /* Verde azulado */
+  --mf-acento-oscuro: #0F766E;/* Acento con contraste AA sobre blanco */
+  --mf-secundario: #475569;   /* Gris pizarra (texto secundario, AA) */
+  --mf-fondo: #F8FAFC;        /* Gris muy claro */
+  --mf-borde: #CBD5E1;        /* Gris claro */
+  --mf-radio: 12px;
+  --fuente-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-codigo: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --fuente-cita: "Merriweather", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--fuente-ui);
+  color: var(--mf-primario);
+  background: #fff;
+  line-height: 1.65;
+}
+h1, h2, h3, h4, .h3, .h4, .h5 { font-weight: 700; letter-spacing: -0.01em; }
+p, li { max-width: 72ch; }
+code, .mono, kbd { font-family: var(--fuente-codigo); }
+a { color: var(--mf-acento-oscuro); text-underline-offset: 3px; }
+a:hover { color: var(--mf-primario); }
+
+/* Accesibilidad: saltar al contenido */
+.saltar {
+  position: absolute; left: -999px; top: 0; z-index: 2000;
+  background: var(--mf-acento); color: #fff; padding: .5rem 1rem; border-radius: 0 0 8px 0;
+}
+.saltar:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--mf-acento); outline-offset: 2px; }
+
+/* ---------- Encabezado ---------- */
+.navbar-mf { background: var(--mf-primario); }
+.navbar-mf .navbar-brand { color: #fff; font-weight: 800; }
+.navbar-mf .navbar-brand small { font-weight: 400; color: #CBD5E1; margin-left: .35rem; }
+.navbar-mf .nav-link { color: #E2E8F0; font-weight: 500; padding: .5rem .9rem !important; }
+.navbar-mf .nav-link:hover { color: #fff; }
+.navbar-mf .nav-link.active { color: var(--mf-acento); box-shadow: inset 0 -2px 0 var(--mf-acento); }
+.navbar-mf .btn-video {
+  background: var(--mf-acento); color: var(--mf-primario) !important; font-weight: 700;
+  border-radius: 8px; margin-left: .5rem;
+}
+.navbar-mf .btn-video:hover { background: #2DD4BF; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--mf-primario); color: #fff; padding: 4.5rem 0 4rem; }
+.hero .saludo { color: #CBD5E1; font-size: 1.25rem; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); font-weight: 800; }
+.hero .rol { color: var(--mf-acento); font-size: 1.35rem; font-weight: 500; }
+.hero .lead { color: #E2E8F0; }
+.encabezado-pagina { background: var(--mf-primario); color: #fff; padding: 3rem 0 2.5rem; }
+.encabezado-pagina p { color: #CBD5E1; }
+.encabezado-pagina .migas a { color: #5EEAD4; }
+
+/* ---------- Botones ---------- */
+.btn-mf {
+  background: var(--mf-acento); color: var(--mf-primario); font-weight: 700;
+  border-radius: 8px; padding: .7rem 1.4rem; border: 2px solid var(--mf-acento);
+}
+.btn-mf:hover { background: #2DD4BF; border-color: #2DD4BF; color: var(--mf-primario); }
+.btn-mf-contorno {
+  background: transparent; color: var(--mf-acento); font-weight: 700;
+  border-radius: 8px; padding: .7rem 1.4rem; border: 2px solid var(--mf-acento);
+}
+.btn-mf-contorno:hover { background: var(--mf-acento); color: var(--mf-primario); }
+.btn-mf-claro { color: var(--mf-acento-oscuro); border-color: var(--mf-acento-oscuro); }
+
+/* ---------- Etiquetas de tecnología ---------- */
+.etiqueta {
+  display: inline-block; font-family: var(--fuente-codigo); font-size: .8rem;
+  padding: .25rem .7rem; border-radius: 999px; margin: 0 .3rem .4rem 0;
+  background: #E2E8F0; color: var(--mf-primario); border: 1px solid var(--mf-borde);
+}
+.hero .etiqueta { background: #1E293B; color: #E2E8F0; border-color: #334155; }
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 4rem 0; }
+.seccion-alterna { background: var(--mf-fondo); }
+.seccion h2 { margin-bottom: 1.25rem; }
+.subtitulo { color: var(--mf-secundario); }
+
+/* ---------- Tarjetas de proyecto ---------- */
+.tarjeta-proyecto {
+  border: 1px solid var(--mf-borde); border-radius: var(--mf-radio); overflow: hidden;
+  background: #fff; height: 100%; transition: transform .15s ease, box-shadow .15s ease;
+}
+.tarjeta-proyecto:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(15,23,42,.12); }
+.tarjeta-proyecto img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--mf-fondo); }
+.tarjeta-proyecto .card-body { padding: 1.25rem; }
+.tarjeta-proyecto h3 { font-size: 1.15rem; }
+.tarjeta-proyecto a.stretched-link { text-decoration: none; color: inherit; }
+
+/* ---------- Tablas: colores de fondo y de borde ---------- */
+.tabla-mf {
+  width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem;
+  border: 2px solid var(--mf-acento); border-radius: 10px; overflow: hidden; font-size: .95rem;
+}
+.tabla-mf caption {
+  caption-side: top; color: var(--mf-primario); font-weight: 700; padding: 0 0 .5rem;
+}
+.tabla-mf thead th {
+  background: var(--mf-primario); color: #fff; border: 1px solid #334155; padding: .7rem .9rem;
+}
+.tabla-mf td { border: 1px solid var(--mf-borde); padding: .65rem .9rem; vertical-align: top; }
+.tabla-mf tbody tr:nth-child(odd) td { background: #F0FDFA; }
+.tabla-mf tbody tr:nth-child(even) td { background: #fff; }
+.tabla-mf td:first-child { font-weight: 600; }
+
+/* ---------- Bloques destacados ---------- */
+.destacado {
+  border-left: 5px solid var(--mf-acento); background: #F0FDFA;
+  padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0;
+}
+.cita {
+  font-family: var(--fuente-cita); font-style: italic; font-size: 1.15rem;
+  border-left: 4px solid var(--mf-borde); padding-left: 1rem; color: #334155;
+}
+.termino { text-decoration: underline dotted; text-decoration-color: var(--mf-acento-oscuro); }
+
+/* ---------- Código con botón copiar ---------- */
+.bloque-codigo { position: relative; margin: 1rem 0 1.5rem; }
+.bloque-codigo pre {
+  background: #0B1220; color: #E2E8F0; padding: 2.4rem 1.25rem 1rem; border-radius: 10px;
+  font-size: .85rem; overflow-x: auto; margin: 0;
+}
+.btn-copiar {
+  position: absolute; top: .5rem; right: .5rem; font-size: .75rem;
+  background: #1E293B; color: #E2E8F0; border: 1px solid #334155; border-radius: 6px; padding: .2rem .6rem;
+}
+.btn-copiar:hover { background: var(--mf-acento); color: var(--mf-primario); }
+
+/* ---------- Línea de tiempo ---------- */
+.linea-tiempo { list-style: none; padding-left: 0; border-left: 3px solid var(--mf-acento); margin-left: .5rem; }
+.linea-tiempo li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+.linea-tiempo li::before {
+  content: ""; position: absolute; left: -9px; top: .35rem; width: 15px; height: 15px;
+  background: #fff; border: 3px solid var(--mf-acento); border-radius: 50%;
+}
+.linea-tiempo .fecha { font-family: var(--fuente-codigo); font-size: .8rem; color: var(--mf-secundario); }
+
+/* ---------- Figuras ---------- */
+figure img { border-radius: var(--mf-radio); border: 1px solid var(--mf-borde); }
+figcaption { color: var(--mf-secundario); font-size: .9rem; margin-top: .5rem; }
+
+/* ---------- Video ---------- */
+.marco-video {
+  border-radius: var(--mf-radio); overflow: hidden; border: 1px solid var(--mf-borde);
+  background: var(--mf-primario);
+}
+.video-pendiente {
+  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+  color: #CBD5E1; text-align: center; padding: 2rem;
+}
+
+/* ---------- Formulario ---------- */
+.form-control:focus { border-color: var(--mf-acento); box-shadow: 0 0 0 .2rem rgba(20,184,166,.25); }
+.form-label { font-weight: 600; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--mf-fondo); border-top: 1px solid var(--mf-borde); color: var(--mf-secundario); }
+.pie a { color: var(--mf-secundario); text-decoration: none; }
+.pie a:hover { color: var(--mf-acento-oscuro); }
+
+/* ---------- Glosario ---------- */
+.glosario dt { font-size: 1.1rem; margin-top: 1.5rem; scroll-margin-top: 90px; }
+.glosario dt:target { background: #CCFBF1; border-radius: 6px; padding: 0 .3rem; }
+
+@media (max-width: 767.98px) {
+  .hero { padding: 3rem 0; }
+  .seccion { padding: 2.75rem 0; }
+  .navbar-mf .btn-video { margin: .5rem 0 0; display: inline-block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tarjeta-proyecto { transition: none; }
+}

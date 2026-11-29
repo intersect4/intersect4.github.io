@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microservicio de autenticación con JWT | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Caso de estudio: migración de Keycloak a JWT propio con arquitectura hexagonal en WildFly.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="proyectos">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        <p class="migas small mb-2"><a href="proyectos.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a proyectos</a></p>
+        <h1>Microservicio de autenticación con JWT</h1>
+        <p class="lead mb-0">Caso de estudio · Backend · Seguridad</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 class="h3">Contexto</h2>
+            <p>Las aplicaciones internas de la empresa necesitan un inicio de sesión común. La interfaz en Angular
+            habla con un <a class="termino" href="glosario.html#bff">BFF</a> (<em>Backend for Frontend</em>) y este delega la autenticación en un
+            microservicio llamado <code>auth</code>.</p>
+            <h2 class="h3 mt-4">Problema</h2>
+            <p>La primera versión dependía de Keycloak. Funcionaba, pero añadía un servidor más que mantener,
+            configurar en Docker y depurar (redirecciones, redes entre contenedores, usuarios del panel de administración).</p>
+            <h2 class="h3 mt-4">Solución</h2>
+            <p>Reemplacé el proveedor externo por una implementación propia de <a class="termino" href="glosario.html#jwt">JWT</a> sin tocar el resto del sistema:</p>
+            <ol>
+              <li>Diseñé el servicio con <a class="termino" href="glosario.html#hexagonal">arquitectura hexagonal</a>: el núcleo solo conoce el puerto <code>IdentityProviderPort</code>.</li>
+              <li>Escribí un nuevo adaptador que firma tokens con HS256 (librería nimbus-jose-jwt) y guarda contraseñas con BCrypt.</li>
+              <li>Cambié el adaptador de Keycloak por el nuevo, sin modificar la lógica de negocio.</li>
+              <li>Empaqueté el servicio como WAR y lo desplegué en <a class="termino" href="glosario.html#wildfly">WildFly</a> 39.</li>
+              <li>Cargué las variables de entorno desde un archivo <code>.env</code> con un script de PowerShell.</li>
+            </ol>
+            <h2 class="h3 mt-4">Resultados</h2>
+            <ul>
+              <li>Un servidor menos que mantener.</li>
+              <li>Angular solo maneja cookies de sesión; el token nunca llega al navegador.</li>
+              <li>Resolví conflictos de despliegue: versión de springdoc y clases de registro (SLF4J/Logback) duplicadas.</li>
+            </ul>
+          </div>
+          <aside class="col-lg-5">
+            <h2 class="h3">Arquitectura</h2>
+            <figure>
+              <img class="img-fluid" src="assets/img/proyecto-auth.svg" alt="Flujo entre Angular, el BFF y el servicio auth, que emite un JWT firmado" width="640" height="360">
+              <figcaption>Flujo entre Angular, el BFF y el servicio auth, que emite un JWT firmado.</figcaption>
+            </figure>
+            <h2 class="h3 mt-4">Stack</h2>
+            <div class="mb-3"><span class="etiqueta">Java</span><span class="etiqueta">Spring Boot</span><span class="etiqueta">JWT</span><span class="etiqueta">nimbus-jose-jwt</span><span class="etiqueta">BCrypt</span><span class="etiqueta">WildFly</span><span class="etiqueta">Angular</span></div>
+            <a class="btn btn-mf" href="contacto.html">Hablemos de este proyecto</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="h3">Decisiones técnicas</h2>
+            <table class="tabla-mf">
+              <caption>Qué decidí y por qué</caption>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Motivo</th></tr></thead>
+              <tbody>
+                <tr><td>Arquitectura hexagonal</td><td>Permitió cambiar Keycloak por JWT propio cambiando solo un adaptador.</td></tr>
+                <tr><td>Patrón BFF</td><td>El navegador no guarda tokens, lo que reduce el riesgo de robo.</td></tr>
+                <tr><td>BCrypt</td><td>Es un algoritmo lento a propósito y dificulta los ataques de fuerza bruta.</td></tr>
+                <tr><td><code>jboss-deployment-structure.xml</code></td><td>Evitó el choque entre las librerías de registro de WildFly y de la aplicación.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="h3">Fragmento: el puerto de identidad</h2>
+            <div class="bloque-codigo"><pre><code>// Puerto del núcleo: no sabe si detrás hay Keycloak o JWT propio
+public interface IdentityProviderPort {
+    TokenEmitido autenticar(String usuario, String clave);
+    Usuario validar(String token);
+}</code></pre></div>
+            <p class="small subtitulo">Ejemplo simplificado del contrato. La implementación real es privada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

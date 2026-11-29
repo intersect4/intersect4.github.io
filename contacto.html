@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Formulario y canales para contactar a Miguel Freja.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="contacto">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        
+        <h1>Contacto</h1>
+        <p class="lead mb-0">¿Tienes un proyecto, una vacante o una pregunta? Escríbeme.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 class="h3">Envíame un mensaje</h2>
+            <p class="subtitulo">Los campos marcados con * son obligatorios.</p>
+            <form id="form-contacto" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="nombre">Nombre *</label>
+                <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2">
+                <div class="invalid-feedback">Escribe tu nombre.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="correo">Correo electrónico *</label>
+                <input class="form-control" id="correo" name="correo" type="email" autocomplete="email" required>
+                <div class="invalid-feedback">Escribe un correo válido, por ejemplo nombre@dominio.com.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="motivo">Motivo</label>
+                <select class="form-select" id="motivo" name="motivo">
+                  <option>Oferta laboral</option>
+                  <option>Proyecto freelance</option>
+                  <option>Pregunta sobre un proyecto</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="mensaje">Mensaje *</label>
+                <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required minlength="10"></textarea>
+                <div class="invalid-feedback">El mensaje debe tener al menos 10 caracteres.</div>
+              </div>
+              <button class="btn btn-mf" type="submit"><i class="bi bi-send" aria-hidden="true"></i> Enviar</button>
+            </form>
+          </div>
+          <aside class="col-lg-5">
+            <img class="img-fluid mb-3" src="assets/img/avatar.svg" alt="Ilustración de Miguel Freja" width="160" height="160" style="max-width:160px">
+            <h2 class="h3">Otros canales</h2>
+            <ul class="list-unstyled fs-5">
+              <li class="mb-2"><a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
+              <li class="mb-2"><a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+              <li class="mb-2"><a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a></li>
+            </ul>
+            <h3 class="h5 mt-4">Qué incluir en tu mensaje</h3>
+            <ol>
+              <li>Quién eres y de qué empresa o proyecto me escribes.</li>
+              <li>Qué necesitas resolver.</li>
+              <li>La fecha en la que lo necesitas.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <h2 class="h3">¿Qué canal usar?</h2>
+        <table class="tabla-mf">
+          <caption>Canales de contacto según el motivo</caption>
+          <thead><tr><th scope="col">Canal</th><th scope="col">Úsalo para</th></tr></thead>
+          <tbody>
+            <tr><td>Formulario</td><td>Propuestas de proyecto y preguntas generales</td></tr>
+            <tr><td>LinkedIn</td><td>Ofertas laborales y contactos profesionales</td></tr>
+            <tr><td>GitHub</td><td>Comentarios sobre código o proyectos públicos</td></tr>
+          </tbody>
+        </table>
+        <p>Antes de escribir, puedes revisar:</p>
+        <ul>
+          <li><a href="proyectos.html">Mis proyectos</a>, para ver si ya trabajé algo parecido.</li>
+          <li><a href="glosario.html">El glosario</a>, si algún término técnico no es claro.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre mí | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Formación, experiencia y habilidades de Miguel Freja, desarrollador backend.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="sobre">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        
+        <h1>Sobre mí</h1>
+        <p class="lead mb-0">Desarrollador backend y estudiante de Ingeniería en Telecomunicaciones.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-md-4">
+            <figure class="mb-0">
+              <img class="img-fluid" src="assets/img/avatar.svg" alt="Ilustración de Miguel Freja frente a su computador" width="400" height="400">
+              <figcaption>Ilustración propia en SVG.</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-8">
+            <h2>Hola, soy Miguel</h2>
+            <p>Soy desarrollador <a class="termino" href="glosario.html#backend">backend</a> en <strong>Gerleinco</strong>,
+            una agencia marítima colombiana. Allí ayudo a construir la infraestructura de software: servicios en Java,
+            bases de datos Oracle y las piezas que conectan ambos mundos.</p>
+            <p>Estudio <strong>Ingeniería en Telecomunicaciones</strong> en la Universidad Distrital Francisco José de Caldas.
+            Por eso me interesan tanto el código como las redes que lo transportan.</p>
+            <div class="destacado">
+              <strong>Lo que me mueve:</strong> resolver problemas reales con soluciones simples, bien documentadas
+              y fáciles de mantener.
+            </div>
+            <p>Fuera del backend disfruto el diseño: animo logotipos en <a class="termino" href="glosario.html#svg">SVG</a>
+            y genero piezas de video con Python.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2>Formación y experiencia</h2>
+            <ul class="linea-tiempo">
+              <li><span class="fecha">ACTUALIDAD</span>
+                <h3 class="h5 mb-1">Desarrollador backend · Gerleinco</h3>
+                <p class="mb-0">APIs con Spring Boot, modelado en Oracle y autenticación con JWT.</p></li>
+              <li><span class="fecha">EN CURSO</span>
+                <h3 class="h5 mb-1">Ingeniería en Telecomunicaciones</h3>
+                <p class="mb-0">Universidad Distrital Francisco José de Caldas, Facultad Tecnológica (Bogotá).</p></li>
+              <li><span class="fecha">2026</span>
+                <h3 class="h5 mb-1">Diseño de Aplicaciones Web</h3>
+                <p class="mb-0">Corporación Universitaria Iberoamericana. Este sitio es el proyecto del curso.</p></li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <h2>Habilidades técnicas</h2>
+            <table class="tabla-mf">
+              <caption>Habilidades por área</caption>
+              <thead><tr><th scope="col">Área</th><th scope="col">Herramientas</th></tr></thead>
+              <tbody>
+                <tr><td>Backend</td><td>Java, Spring Boot, Spring Data <a class="termino" href="glosario.html#jpa">JPA</a>, Maven</td></tr>
+                <tr><td>Datos</td><td>Oracle Database, PL/SQL, modelado relacional</td></tr>
+                <tr><td>Frontend</td><td>Angular, HTML5, CSS3, Bootstrap</td></tr>
+                <tr><td>Infraestructura</td><td>Docker, WildFly, PowerShell</td></tr>
+                <tr><td>Redes</td><td>GNS3, Packet Tracer, BGP, OSPF, EIGRP, RIP</td></tr>
+                <tr><td>Diseño</td><td>SVG animado, Python (Pillow, NumPy), ffmpeg</td></tr>
+              </tbody>
+            </table>
+            <h3 class="h5 mt-4">Habilidades blandas</h3>
+            <ul>
+              <li>Comunicación clara con usuarios no técnicos.</li>
+              <li>Documentación de decisiones y errores resueltos.</li>
+              <li>Aprendizaje autónomo de nuevas herramientas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <h2>Lo que estoy aprendiendo ahora</h2>
+            <ol>
+              <li><a class="termino" href="glosario.html#hexagonal">Arquitectura hexagonal</a> aplicada a microservicios.</li>
+              <li>Diseño de interfaces web accesibles y <a class="termino" href="glosario.html#responsive">responsive</a>.</li>
+              <li>Enrutamiento avanzado con <a class="termino" href="glosario.html#bgp">BGP</a> en topologías multiprotocolo.</li>
+            </ol>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <p class="h4">¿Tienes un proyecto en mente?</p>
+            <a class="btn btn-mf" href="contacto.html">Hablemos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

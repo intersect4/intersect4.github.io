@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video demo | Miguel Freja · Desarrollador backend</title>
+  <meta name="description" content="Video y explicación de cómo se construyó este portafolio.">
+  <meta name="author" content="Miguel Freja">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link href="assets/vendor/fuentes/fuentes.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/estilos.css" rel="stylesheet">
+</head>
+<body data-pagina="video">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mf sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MF<small>Miguel Freja</small></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" data-nav="inicio" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="sobre-mi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="glosario" href="glosario.html">Glosario</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link btn-video" data-nav="video" href="video.html"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Video demo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="encabezado-pagina">
+      <div class="container">
+        
+        <h1>Video de demostración</h1>
+        <p class="lead mb-0">Cómo pasé del wireframe de la Actividad 2 a este sitio publicado en GitHub Pages.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <div class="marco-video" data-video>
+          <div class="video-pendiente">
+            <p class="mb-0"><i class="bi bi-camera-video fs-1 d-block mb-2" aria-hidden="true"></i>
+            Aquí se reproduce el video de demostración del proyecto.</p>
+          </div>
+        </div>
+            <p class="mt-3"><a data-video-enlace hidden href="#" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Abrir el video en YouTube</a></p>
+          </div>
+          <div class="col-lg-4">
+            <h2 class="h4">En el video verás</h2>
+            <ul>
+              <li>El wireframe original hecho en Figma.</li>
+              <li>La estructura de carpetas del proyecto.</li>
+              <li>Cómo se programaron el menú, las tarjetas, las tablas y el formulario.</li>
+              <li>La versión móvil del sitio.</li>
+              <li>La publicación en GitHub Pages.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna">
+      <div class="container">
+        <h2>Del wireframe al código</h2>
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6">
+            <figure>
+              <img class="img-fluid" src="assets/img/wireframe-inicio.png" alt="Wireframe de baja fidelidad de la página de inicio hecho en Figma" width="1440" height="1024" loading="lazy">
+              <figcaption>Wireframe de la página de inicio (Actividad 2).</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="h4">Pasos que seguí</h3>
+            <ol>
+              <li><strong>Revisé el wireframe</strong> y conservé su paleta, tipografía y distribución en 12 columnas.</li>
+              <li><strong>Creé la estructura</strong> de carpetas: páginas HTML en la raíz y <code>assets/</code> para CSS, JavaScript e imágenes.</li>
+              <li><strong>Maqueté con <a class="termino" href="glosario.html#bootstrap">Bootstrap 5</a></strong> la cuadrícula, el menú y las tarjetas.</li>
+              <li><strong>Escribí mi propia hoja de estilos</strong> con los colores y fuentes del proyecto.</li>
+              <li><strong>Agregué JavaScript</strong> para filtrar proyectos, validar el formulario y copiar código.</li>
+              <li><strong>Escribí el contenido real</strong> de cada página, sin textos de plantilla.</li>
+              <li><strong>Publiqué el sitio</strong> en <a class="termino" href="glosario.html#github-pages">GitHub Pages</a>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="h3">Herramientas utilizadas</h2>
+            <table class="tabla-mf">
+              <caption>Herramientas del desarrollo y para qué se usaron</caption>
+              <thead><tr><th scope="col">Herramienta</th><th scope="col">Uso en el proyecto</th></tr></thead>
+              <tbody>
+                <tr><td>Visual Studio Code</td><td>Editor de código</td></tr>
+                <tr><td>HTML5</td><td>Estructura semántica de las páginas</td></tr>
+                <tr><td>CSS3</td><td>Paleta, tipografía y tablas con color</td></tr>
+                <tr><td>Bootstrap 5</td><td>Cuadrícula <a class="termino" href="glosario.html#responsive">responsive</a> y componentes</td></tr>
+                <tr><td>JavaScript</td><td>Filtros, validación y botón de copiar</td></tr>
+                <tr><td>Git y GitHub</td><td>Control de versiones</td></tr>
+                <tr><td>GitHub Pages</td><td>Hosting gratuito del sitio</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="h3">Estructura del proyecto</h2>
+            <div class="bloque-codigo"><pre><code>portafolio/
+├── index.html
+├── sobre-mi.html
+├── proyectos.html
+├── proyecto-*.html   (4 casos)
+├── glosario.html
+├── contacto.html
+├── confirmacion.html
+├── video.html
+└── assets/
+    ├── css/estilos.css
+    ├── js/config.js
+    ├── js/main.js
+    ├── img/
+    └── docs/cv-miguel-freja.pdf</code></pre></div>
+            <h3 class="h5">Referencias</h3>
+            <ul class="small">
+              <li>Deaton, M. (2008). Stylin' with CSS: A designer's guide [Reseña]. <em>Technical Communication, 55</em>(1), 78–79.</li>
+              <li>Hawley, T. (2012). The complete idiot's guide to HTML5 and CSS3 [Reseña]. <em>Technical Communication, 59</em>(3), 246.</li>
+              <li>Houser, A. (2014). How HTML5, CSS3, and JavaScript are changing the web. <em>Intercom, 61</em>(4), 9–11.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie py-4 mt-0">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="mb-0 d-flex flex-wrap gap-3">
+        <a data-enlace="github" href="#" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+        <a data-enlace="linkedin" href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a data-enlace="correo" href="#"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</a>
+        <a href="video.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Video demo</a>
+      </p>
+      <p class="mb-0">© <span data-anio>2026</span> Miguel Freja · Hecho con HTML5, CSS3, Bootstrap 5 y JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
