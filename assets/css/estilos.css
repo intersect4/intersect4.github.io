@@ -181,3 +181,6 @@ figcaption { color: var(--mf-secundario); font-size: .9rem; margin-top: .5rem; }
   html { scroll-behavior: auto; }
   .tarjeta-proyecto { transition: none; }
 }
+
+/* Foto de perfil (GitHub) */
+.foto-perfil { border-radius: 50%; border: 4px solid var(--mf-acento); aspect-ratio: 1; object-fit: cover; }
