@@ -35,6 +35,7 @@
     var iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cfg.videoYoutubeId);
     iframe.title = "Video de demostración: cómo se construyó este sitio";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     iframe.allowFullscreen = true;
     iframe.loading = "lazy";
